@@ -16,7 +16,7 @@ class MessageIcons implements \JsonSerializable, \PSX\Record\RecordableInterface
     protected ?string $emoji = null;
     #[Key('image_64')]
     #[Description('URL of the image used as the message icon.')]
-    protected ?string $image = null;
+    protected ?string $image64 = null;
     public function setEmoji(?string $emoji): void
     {
         $this->emoji = $emoji;
@@ -25,13 +25,13 @@ class MessageIcons implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->emoji;
     }
-    public function setImage(?string $image): void
+    public function setImage64(?string $image64): void
     {
-        $this->image = $image;
+        $this->image64 = $image64;
     }
-    public function getImage(): ?string
+    public function getImage64(): ?string
     {
-        return $this->image;
+        return $this->image64;
     }
     /**
      * @return \PSX\Record\RecordInterface<mixed>
@@ -41,7 +41,7 @@ class MessageIcons implements \JsonSerializable, \PSX\Record\RecordableInterface
         /** @var \PSX\Record\Record<mixed> $record */
         $record = new \PSX\Record\Record();
         $record->put('emoji', $this->emoji);
-        $record->put('image_64', $this->image);
+        $record->put('image_64', $this->image64);
         return $record;
     }
     public function jsonSerialize(): object
