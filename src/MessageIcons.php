@@ -14,25 +14,31 @@ class MessageIcons implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     #[Description('Emoji code used as the message icon (e.g. `:chart_with_upwards_trend:`).')]
     protected ?string $emoji = null;
+
     #[Key('image_64')]
     #[Description('URL of the image used as the message icon.')]
     protected ?string $image64 = null;
+
     public function setEmoji(?string $emoji): void
     {
         $this->emoji = $emoji;
     }
+
     public function getEmoji(): ?string
     {
         return $this->emoji;
     }
+
     public function setImage64(?string $image64): void
     {
         $this->image64 = $image64;
     }
+
     public function getImage64(): ?string
     {
         return $this->image64;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -44,6 +50,7 @@ class MessageIcons implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('image_64', $this->image64);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

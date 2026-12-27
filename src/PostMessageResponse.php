@@ -14,75 +14,96 @@ class PostMessageResponse implements \JsonSerializable, \PSX\Record\RecordableIn
 {
     #[Description('ID of the channel the message was posted to.')]
     protected ?string $channel = null;
+
     #[Description('Error code if `ok` is false.')]
     protected ?string $error = null;
+
     #[Description('The posted message.')]
     protected ?Message $message = null;
+
     #[Description('Whether the request was successful.')]
     protected ?bool $ok = null;
+
     #[Key('response_metadata')]
     #[Description('Additional warning or error messages.')]
     protected ?ResponseMetadata $responseMetadata = null;
+
     #[Description('Timestamp ID of the posted message.')]
     protected ?string $ts = null;
+
     #[Description('Warning code(s) if the request succeeded with warnings.')]
     protected ?string $warning = null;
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     public function setError(?string $error): void
     {
         $this->error = $error;
     }
+
     public function getError(): ?string
     {
         return $this->error;
     }
+
     public function setMessage(?Message $message): void
     {
         $this->message = $message;
     }
+
     public function getMessage(): ?Message
     {
         return $this->message;
     }
+
     public function setOk(?bool $ok): void
     {
         $this->ok = $ok;
     }
+
     public function getOk(): ?bool
     {
         return $this->ok;
     }
+
     public function setResponseMetadata(?ResponseMetadata $responseMetadata): void
     {
         $this->responseMetadata = $responseMetadata;
     }
+
     public function getResponseMetadata(): ?ResponseMetadata
     {
         return $this->responseMetadata;
     }
+
     public function setTs(?string $ts): void
     {
         $this->ts = $ts;
     }
+
     public function getTs(): ?string
     {
         return $this->ts;
     }
+
     public function setWarning(?string $warning): void
     {
         $this->warning = $warning;
     }
+
     public function getWarning(): ?string
     {
         return $this->warning;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -99,6 +120,7 @@ class PostMessageResponse implements \JsonSerializable, \PSX\Record\RecordableIn
         $record->put('warning', $this->warning);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

@@ -17,14 +17,17 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
      */
     #[Description('Detailed messages explaining errors or warnings (e.g. invalid block details).')]
     protected ?array $messages = null;
+
     #[Key('next_cursor')]
     #[Description('Cursor for the next page of results. An empty string means there are no more results.')]
     protected ?string $nextCursor = null;
+
     /**
      * @var array<string>|null
      */
     #[Description('Machine-readable warning codes.')]
     protected ?array $warnings = null;
+
     /**
      * @param array<string>|null $messages
      */
@@ -32,6 +35,7 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
     {
         $this->messages = $messages;
     }
+
     /**
      * @return array<string>|null
      */
@@ -39,14 +43,17 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
     {
         return $this->messages;
     }
+
     public function setNextCursor(?string $nextCursor): void
     {
         $this->nextCursor = $nextCursor;
     }
+
     public function getNextCursor(): ?string
     {
         return $this->nextCursor;
     }
+
     /**
      * @param array<string>|null $warnings
      */
@@ -54,6 +61,7 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
     {
         $this->warnings = $warnings;
     }
+
     /**
      * @return array<string>|null
      */
@@ -61,6 +69,7 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
     {
         return $this->warnings;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -73,6 +82,7 @@ class ResponseMetadata implements \JsonSerializable, \PSX\Record\RecordableInter
         $record->put('warnings', $this->warnings);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

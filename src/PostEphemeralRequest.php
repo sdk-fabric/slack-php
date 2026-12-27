@@ -15,49 +15,64 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
     #[Key('as_user')]
     #[Description('(Legacy) Pass true to post the message as the authed user.')]
     protected ?bool $asUser = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured (legacy) attachments.')]
     protected ?array $attachments = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured Block Kit blocks.')]
     protected ?array $blocks = null;
+
     #[Description('Required. Channel, private group, or IM channel to send the message to.')]
     protected ?string $channel = null;
+
     #[Key('icon_emoji')]
     #[Description('Emoji to use as the icon for this message.')]
     protected ?string $iconEmoji = null;
+
     #[Key('icon_url')]
     #[Description('URL to an image to use as the icon for this message.')]
     protected ?string $iconUrl = null;
+
     #[Key('link_names')]
     #[Description('Find and link channel names and usernames.')]
     protected ?bool $linkNames = null;
+
     #[Key('markdown_text')]
     #[Description('Message text formatted in markdown (max 12,000 characters).')]
     protected ?string $markdownText = null;
+
     #[Description('Change how messages are treated (`none` or `full`).')]
     protected ?string $parse = null;
+
     #[Description('Message body, or fallback text when `blocks` are used.')]
     protected ?string $text = null;
+
     #[Key('thread_ts')]
     #[Description('Provide another message\'s `ts` value to post this message in a thread.')]
     protected ?string $threadTs = null;
+
     #[Description('Required. ID of the user who will receive the ephemeral message. The user must be in the channel.')]
     protected ?string $user = null;
+
     #[Description('Set your bot\'s user name.')]
     protected ?string $username = null;
+
     public function setAsUser(?bool $asUser): void
     {
         $this->asUser = $asUser;
     }
+
     public function getAsUser(): ?bool
     {
         return $this->asUser;
     }
+
     /**
      * @param array<mixed>|null $attachments
      */
@@ -65,6 +80,7 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         $this->attachments = $attachments;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -72,6 +88,7 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         return $this->attachments;
     }
+
     /**
      * @param array<mixed>|null $blocks
      */
@@ -79,6 +96,7 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         $this->blocks = $blocks;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -86,86 +104,107 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         return $this->blocks;
     }
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     public function setIconEmoji(?string $iconEmoji): void
     {
         $this->iconEmoji = $iconEmoji;
     }
+
     public function getIconEmoji(): ?string
     {
         return $this->iconEmoji;
     }
+
     public function setIconUrl(?string $iconUrl): void
     {
         $this->iconUrl = $iconUrl;
     }
+
     public function getIconUrl(): ?string
     {
         return $this->iconUrl;
     }
+
     public function setLinkNames(?bool $linkNames): void
     {
         $this->linkNames = $linkNames;
     }
+
     public function getLinkNames(): ?bool
     {
         return $this->linkNames;
     }
+
     public function setMarkdownText(?string $markdownText): void
     {
         $this->markdownText = $markdownText;
     }
+
     public function getMarkdownText(): ?string
     {
         return $this->markdownText;
     }
+
     public function setParse(?string $parse): void
     {
         $this->parse = $parse;
     }
+
     public function getParse(): ?string
     {
         return $this->parse;
     }
+
     public function setText(?string $text): void
     {
         $this->text = $text;
     }
+
     public function getText(): ?string
     {
         return $this->text;
     }
+
     public function setThreadTs(?string $threadTs): void
     {
         $this->threadTs = $threadTs;
     }
+
     public function getThreadTs(): ?string
     {
         return $this->threadTs;
     }
+
     public function setUser(?string $user): void
     {
         $this->user = $user;
     }
+
     public function getUser(): ?string
     {
         return $this->user;
     }
+
     public function setUsername(?string $username): void
     {
         $this->username = $username;
     }
+
     public function getUsername(): ?string
     {
         return $this->username;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -188,6 +227,7 @@ class PostEphemeralRequest implements \JsonSerializable, \PSX\Record\RecordableI
         $record->put('username', $this->username);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

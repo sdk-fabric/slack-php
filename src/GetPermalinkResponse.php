@@ -14,65 +14,83 @@ class GetPermalinkResponse implements \JsonSerializable, \PSX\Record\RecordableI
 {
     #[Description('ID of the channel containing the message.')]
     protected ?string $channel = null;
+
     #[Description('Error code if `ok` is false.')]
     protected ?string $error = null;
+
     #[Description('Whether the request was successful.')]
     protected ?bool $ok = null;
+
     #[Description('HTTP permalink URL of the message.')]
     protected ?string $permalink = null;
+
     #[Key('response_metadata')]
     #[Description('Additional warning or error messages.')]
     protected ?ResponseMetadata $responseMetadata = null;
+
     #[Description('Warning code(s) if the request succeeded with warnings.')]
     protected ?string $warning = null;
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     public function setError(?string $error): void
     {
         $this->error = $error;
     }
+
     public function getError(): ?string
     {
         return $this->error;
     }
+
     public function setOk(?bool $ok): void
     {
         $this->ok = $ok;
     }
+
     public function getOk(): ?bool
     {
         return $this->ok;
     }
+
     public function setPermalink(?string $permalink): void
     {
         $this->permalink = $permalink;
     }
+
     public function getPermalink(): ?string
     {
         return $this->permalink;
     }
+
     public function setResponseMetadata(?ResponseMetadata $responseMetadata): void
     {
         $this->responseMetadata = $responseMetadata;
     }
+
     public function getResponseMetadata(): ?ResponseMetadata
     {
         return $this->responseMetadata;
     }
+
     public function setWarning(?string $warning): void
     {
         $this->warning = $warning;
     }
+
     public function getWarning(): ?string
     {
         return $this->warning;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -88,6 +106,7 @@ class GetPermalinkResponse implements \JsonSerializable, \PSX\Record\RecordableI
         $record->put('warning', $this->warning);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

@@ -15,49 +15,63 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     #[Key('as_user')]
     #[Description('(Legacy) Pass true to update the message as the authed user.')]
     protected ?bool $asUser = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured (legacy) attachments.')]
     protected ?array $attachments = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured Block Kit blocks. Pass an empty array to clear existing blocks.')]
     protected ?array $blocks = null;
+
     #[Description('Required. Channel containing the message to be updated.')]
     protected ?string $channel = null;
+
     /**
      * @var array<string>|null
      */
     #[Key('file_ids')]
     #[Description('Array of new file IDs that will be sent with this message.')]
     protected ?array $fileIds = null;
+
     #[Key('link_names')]
     #[Description('Find and link channel names and usernames.')]
     protected ?bool $linkNames = null;
+
     #[Key('markdown_text')]
     #[Description('Accepts message text formatted in markdown (max 12,000 characters).')]
     protected ?string $markdownText = null;
+
     #[Description('JSON object with `event_type` and `event_payload` fields.')]
     protected ?MessageMetadata $metadata = null;
+
     #[Description('Change how messages are treated (`none` or `full`).')]
     protected ?string $parse = null;
+
     #[Key('reply_broadcast')]
     #[Description('Broadcast an existing thread reply to make it visible to everyone in the channel.')]
     protected ?bool $replyBroadcast = null;
+
     #[Description('New message body, or fallback text when `blocks` are used.')]
     protected ?string $text = null;
+
     #[Description('Required. Timestamp of the message to be updated.')]
     protected ?string $ts = null;
+
     public function setAsUser(?bool $asUser): void
     {
         $this->asUser = $asUser;
     }
+
     public function getAsUser(): ?bool
     {
         return $this->asUser;
     }
+
     /**
      * @param array<mixed>|null $attachments
      */
@@ -65,6 +79,7 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         $this->attachments = $attachments;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -72,6 +87,7 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         return $this->attachments;
     }
+
     /**
      * @param array<mixed>|null $blocks
      */
@@ -79,6 +95,7 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         $this->blocks = $blocks;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -86,14 +103,17 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         return $this->blocks;
     }
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     /**
      * @param array<string>|null $fileIds
      */
@@ -101,6 +121,7 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         $this->fileIds = $fileIds;
     }
+
     /**
      * @return array<string>|null
      */
@@ -108,62 +129,77 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     {
         return $this->fileIds;
     }
+
     public function setLinkNames(?bool $linkNames): void
     {
         $this->linkNames = $linkNames;
     }
+
     public function getLinkNames(): ?bool
     {
         return $this->linkNames;
     }
+
     public function setMarkdownText(?string $markdownText): void
     {
         $this->markdownText = $markdownText;
     }
+
     public function getMarkdownText(): ?string
     {
         return $this->markdownText;
     }
+
     public function setMetadata(?MessageMetadata $metadata): void
     {
         $this->metadata = $metadata;
     }
+
     public function getMetadata(): ?MessageMetadata
     {
         return $this->metadata;
     }
+
     public function setParse(?string $parse): void
     {
         $this->parse = $parse;
     }
+
     public function getParse(): ?string
     {
         return $this->parse;
     }
+
     public function setReplyBroadcast(?bool $replyBroadcast): void
     {
         $this->replyBroadcast = $replyBroadcast;
     }
+
     public function getReplyBroadcast(): ?bool
     {
         return $this->replyBroadcast;
     }
+
     public function setText(?string $text): void
     {
         $this->text = $text;
     }
+
     public function getText(): ?string
     {
         return $this->text;
     }
+
     public function setTs(?string $ts): void
     {
         $this->ts = $ts;
     }
+
     public function getTs(): ?string
     {
         return $this->ts;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -185,6 +221,7 @@ class UpdateMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
         $record->put('ts', $this->ts);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

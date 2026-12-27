@@ -14,30 +14,39 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
 {
     #[Description('Machine-readable error code, e.g. `channel_not_found`, `not_in_channel`, `invalid_auth`, `missing_scope`, `ratelimited`, `invalid_blocks`, `no_text`, `msg_too_long`.')]
     protected ?string $error = null;
+
     /**
      * @var array<string>|null
      */
     #[Description('Additional error details for some errors.')]
     protected ?array $errors = null;
+
     #[Description('For `missing_scope` errors, the OAuth scope(s) that are needed.')]
     protected ?string $needed = null;
+
     #[Description('Always false for errors.')]
     protected ?bool $ok = null;
+
     #[Description('For `missing_scope` errors, the OAuth scopes the token has.')]
     protected ?string $provided = null;
+
     #[Key('response_metadata')]
     #[Description('Additional messages that explain the error.')]
     protected ?ResponseMetadata $responseMetadata = null;
+
     #[Description('Comma-separated warning codes, if any.')]
     protected ?string $warning = null;
+
     public function setError(?string $error): void
     {
         $this->error = $error;
     }
+
     public function getError(): ?string
     {
         return $this->error;
     }
+
     /**
      * @param array<string>|null $errors
      */
@@ -45,6 +54,7 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         $this->errors = $errors;
     }
+
     /**
      * @return array<string>|null
      */
@@ -52,46 +62,57 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
     {
         return $this->errors;
     }
+
     public function setNeeded(?string $needed): void
     {
         $this->needed = $needed;
     }
+
     public function getNeeded(): ?string
     {
         return $this->needed;
     }
+
     public function setOk(?bool $ok): void
     {
         $this->ok = $ok;
     }
+
     public function getOk(): ?bool
     {
         return $this->ok;
     }
+
     public function setProvided(?string $provided): void
     {
         $this->provided = $provided;
     }
+
     public function getProvided(): ?string
     {
         return $this->provided;
     }
+
     public function setResponseMetadata(?ResponseMetadata $responseMetadata): void
     {
         $this->responseMetadata = $responseMetadata;
     }
+
     public function getResponseMetadata(): ?ResponseMetadata
     {
         return $this->responseMetadata;
     }
+
     public function setWarning(?string $warning): void
     {
         $this->warning = $warning;
     }
+
     public function getWarning(): ?string
     {
         return $this->warning;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -108,6 +129,7 @@ class Error implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('warning', $this->warning);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

@@ -15,34 +15,43 @@ class DeleteMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
     #[Key('as_user')]
     #[Description('(Legacy) Pass true to delete the message as the authed user.')]
     protected ?bool $asUser = null;
+
     #[Description('Required. Channel containing the message to be deleted.')]
     protected ?string $channel = null;
+
     #[Description('Required. Timestamp of the message to be deleted.')]
     protected ?string $ts = null;
+
     public function setAsUser(?bool $asUser): void
     {
         $this->asUser = $asUser;
     }
+
     public function getAsUser(): ?bool
     {
         return $this->asUser;
     }
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     public function setTs(?string $ts): void
     {
         $this->ts = $ts;
     }
+
     public function getTs(): ?string
     {
         return $this->ts;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -55,6 +64,7 @@ class DeleteMessageRequest implements \JsonSerializable, \PSX\Record\RecordableI
         $record->put('ts', $this->ts);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

@@ -15,53 +15,69 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
     #[Key('as_user')]
     #[Description('Pass true to post as the authed user instead of as a bot. Defaults to false.')]
     protected ?bool $asUser = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured (legacy) attachments.')]
     protected ?array $attachments = null;
+
     /**
      * @var array<mixed>|null
      */
     #[Description('A JSON-based array of structured Block Kit blocks.')]
     protected ?array $blocks = null;
+
     #[Description('Required. Channel, private group, or DM channel to send the message to.')]
     protected ?string $channel = null;
+
     #[Key('link_names')]
     #[Description('Find and link user groups.')]
     protected ?bool $linkNames = null;
+
     #[Key('markdown_text')]
     #[Description('Message text formatted in markdown (max 12,000 characters).')]
     protected ?string $markdownText = null;
+
     #[Description('JSON object with `event_type` and `event_payload` fields.')]
     protected ?MessageMetadata $metadata = null;
+
     #[Description('Change how messages are treated (`none` or `full`).')]
     protected ?string $parse = null;
+
     #[Key('post_at')]
     #[Description('Required. Unix timestamp of the future time the message should be posted (at most 120 days ahead).')]
     protected ?int $postAt = null;
+
     #[Key('reply_broadcast')]
     #[Description('Used with `thread_ts`; make the reply visible to everyone in the channel. Defaults to false.')]
     protected ?bool $replyBroadcast = null;
+
     #[Description('Message body, or fallback text when `blocks` are used.')]
     protected ?string $text = null;
+
     #[Key('thread_ts')]
     #[Description('Provide another message\'s `ts` value to make this message a reply.')]
     protected ?string $threadTs = null;
+
     #[Key('unfurl_links')]
     #[Description('Pass true to enable unfurling of primarily text-based content.')]
     protected ?bool $unfurlLinks = null;
+
     #[Key('unfurl_media')]
     #[Description('Pass false to disable unfurling of media content.')]
     protected ?bool $unfurlMedia = null;
+
     public function setAsUser(?bool $asUser): void
     {
         $this->asUser = $asUser;
     }
+
     public function getAsUser(): ?bool
     {
         return $this->asUser;
     }
+
     /**
      * @param array<mixed>|null $attachments
      */
@@ -69,6 +85,7 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
     {
         $this->attachments = $attachments;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -76,6 +93,7 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
     {
         return $this->attachments;
     }
+
     /**
      * @param array<mixed>|null $blocks
      */
@@ -83,6 +101,7 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
     {
         $this->blocks = $blocks;
     }
+
     /**
      * @return array<mixed>|null
      */
@@ -90,94 +109,117 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
     {
         return $this->blocks;
     }
+
     public function setChannel(?string $channel): void
     {
         $this->channel = $channel;
     }
+
     public function getChannel(): ?string
     {
         return $this->channel;
     }
+
     public function setLinkNames(?bool $linkNames): void
     {
         $this->linkNames = $linkNames;
     }
+
     public function getLinkNames(): ?bool
     {
         return $this->linkNames;
     }
+
     public function setMarkdownText(?string $markdownText): void
     {
         $this->markdownText = $markdownText;
     }
+
     public function getMarkdownText(): ?string
     {
         return $this->markdownText;
     }
+
     public function setMetadata(?MessageMetadata $metadata): void
     {
         $this->metadata = $metadata;
     }
+
     public function getMetadata(): ?MessageMetadata
     {
         return $this->metadata;
     }
+
     public function setParse(?string $parse): void
     {
         $this->parse = $parse;
     }
+
     public function getParse(): ?string
     {
         return $this->parse;
     }
+
     public function setPostAt(?int $postAt): void
     {
         $this->postAt = $postAt;
     }
+
     public function getPostAt(): ?int
     {
         return $this->postAt;
     }
+
     public function setReplyBroadcast(?bool $replyBroadcast): void
     {
         $this->replyBroadcast = $replyBroadcast;
     }
+
     public function getReplyBroadcast(): ?bool
     {
         return $this->replyBroadcast;
     }
+
     public function setText(?string $text): void
     {
         $this->text = $text;
     }
+
     public function getText(): ?string
     {
         return $this->text;
     }
+
     public function setThreadTs(?string $threadTs): void
     {
         $this->threadTs = $threadTs;
     }
+
     public function getThreadTs(): ?string
     {
         return $this->threadTs;
     }
+
     public function setUnfurlLinks(?bool $unfurlLinks): void
     {
         $this->unfurlLinks = $unfurlLinks;
     }
+
     public function getUnfurlLinks(): ?bool
     {
         return $this->unfurlLinks;
     }
+
     public function setUnfurlMedia(?bool $unfurlMedia): void
     {
         $this->unfurlMedia = $unfurlMedia;
     }
+
     public function getUnfurlMedia(): ?bool
     {
         return $this->unfurlMedia;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -201,6 +243,7 @@ class ScheduleMessageRequest implements \JsonSerializable, \PSX\Record\Recordabl
         $record->put('unfurl_media', $this->unfurlMedia);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

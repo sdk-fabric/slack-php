@@ -15,36 +15,45 @@ class BotProfileIcons implements \JsonSerializable, \PSX\Record\RecordableInterf
     #[Key('image_36')]
     #[Description('URL of the 36x36 px icon.')]
     protected ?string $image36 = null;
+
     #[Key('image_48')]
     #[Description('URL of the 48x48 px icon.')]
     protected ?string $image48 = null;
+
     #[Key('image_72')]
     #[Description('URL of the 72x72 px icon.')]
     protected ?string $image72 = null;
+
     public function setImage36(?string $image36): void
     {
         $this->image36 = $image36;
     }
+
     public function getImage36(): ?string
     {
         return $this->image36;
     }
+
     public function setImage48(?string $image48): void
     {
         $this->image48 = $image48;
     }
+
     public function getImage48(): ?string
     {
         return $this->image48;
     }
+
     public function setImage72(?string $image72): void
     {
         $this->image72 = $image72;
     }
+
     public function getImage72(): ?string
     {
         return $this->image72;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -57,6 +66,7 @@ class BotProfileIcons implements \JsonSerializable, \PSX\Record\RecordableInterf
         $record->put('image_72', $this->image72);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

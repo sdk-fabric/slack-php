@@ -18,9 +18,11 @@ class MessageMetadata implements \JsonSerializable, \PSX\Record\RecordableInterf
     #[Key('event_payload')]
     #[Description('A JSON object holding event-specific fields.')]
     protected ?\PSX\Record\Record $eventPayload = null;
+
     #[Key('event_type')]
     #[Description('A namespaced string that identifies the type of the metadata event.')]
     protected ?string $eventType = null;
+
     /**
      * @param \PSX\Record\Record<mixed>|null $eventPayload
      */
@@ -28,6 +30,7 @@ class MessageMetadata implements \JsonSerializable, \PSX\Record\RecordableInterf
     {
         $this->eventPayload = $eventPayload;
     }
+
     /**
      * @return \PSX\Record\Record<mixed>|null
      */
@@ -35,14 +38,17 @@ class MessageMetadata implements \JsonSerializable, \PSX\Record\RecordableInterf
     {
         return $this->eventPayload;
     }
+
     public function setEventType(?string $eventType): void
     {
         $this->eventType = $eventType;
     }
+
     public function getEventType(): ?string
     {
         return $this->eventType;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -54,6 +60,7 @@ class MessageMetadata implements \JsonSerializable, \PSX\Record\RecordableInterf
         $record->put('event_type', $this->eventType);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();

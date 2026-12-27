@@ -15,86 +15,110 @@ class BotProfile implements \JsonSerializable, \PSX\Record\RecordableInterface
     #[Key('app_id')]
     #[Description('ID of the Slack app the bot belongs to.')]
     protected ?string $appId = null;
+
     #[Description('Whether the bot has been deleted.')]
     protected ?bool $deleted = null;
+
     #[Description('The bot\'s icon images.')]
     protected ?BotProfileIcons $icons = null;
+
     #[Description('The bot ID (e.g. `B123ABC456`).')]
     protected ?string $id = null;
+
     #[Description('Display name of the bot.')]
     protected ?string $name = null;
+
     #[Key('team_id')]
     #[Description('ID of the workspace the bot belongs to.')]
     protected ?string $teamId = null;
+
     #[Description('Unix timestamp of the last profile update.')]
     protected ?int $updated = null;
+
     #[Key('user_id')]
     #[Description('The bot\'s user ID.')]
     protected ?string $userId = null;
+
     public function setAppId(?string $appId): void
     {
         $this->appId = $appId;
     }
+
     public function getAppId(): ?string
     {
         return $this->appId;
     }
+
     public function setDeleted(?bool $deleted): void
     {
         $this->deleted = $deleted;
     }
+
     public function getDeleted(): ?bool
     {
         return $this->deleted;
     }
+
     public function setIcons(?BotProfileIcons $icons): void
     {
         $this->icons = $icons;
     }
+
     public function getIcons(): ?BotProfileIcons
     {
         return $this->icons;
     }
+
     public function setId(?string $id): void
     {
         $this->id = $id;
     }
+
     public function getId(): ?string
     {
         return $this->id;
     }
+
     public function setName(?string $name): void
     {
         $this->name = $name;
     }
+
     public function getName(): ?string
     {
         return $this->name;
     }
+
     public function setTeamId(?string $teamId): void
     {
         $this->teamId = $teamId;
     }
+
     public function getTeamId(): ?string
     {
         return $this->teamId;
     }
+
     public function setUpdated(?int $updated): void
     {
         $this->updated = $updated;
     }
+
     public function getUpdated(): ?int
     {
         return $this->updated;
     }
+
     public function setUserId(?string $userId): void
     {
         $this->userId = $userId;
     }
+
     public function getUserId(): ?string
     {
         return $this->userId;
     }
+
     /**
      * @return \PSX\Record\RecordInterface<mixed>
      */
@@ -112,6 +136,7 @@ class BotProfile implements \JsonSerializable, \PSX\Record\RecordableInterface
         $record->put('user_id', $this->userId);
         return $record;
     }
+
     public function jsonSerialize(): object
     {
         return (object) $this->toRecord()->getAll();
